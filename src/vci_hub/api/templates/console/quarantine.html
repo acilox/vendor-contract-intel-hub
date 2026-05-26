@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Quarantine · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Quarantine</h1>
+  <p class="subtle">Documents the pipeline could not handle. Inspect, fix, and re-upload.</p>
+</header>
+
+{% if documents %}
+<table class="table">
+  <thead>
+    <tr><th>Filename</th><th>Reason</th><th>Mime</th><th>Received</th></tr>
+  </thead>
+  <tbody>
+    {% for d in documents %}
+    <tr>
+      <td><a href="/documents/{{ d.id }}"><code>{{ d.original_filename }}</code></a></td>
+      <td class="trunc" title="{{ d.error_message or '' }}">{{ (d.error_message or '')[:120] }}</td>
+      <td>{{ d.mime_type }}</td>
+      <td>{{ d.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if d.created_at else '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Nothing in quarantine.</p>
+{% endif %}
+{% endblock %}

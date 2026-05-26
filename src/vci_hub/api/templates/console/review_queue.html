@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Review queue · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Review queue</h1>
+  <p class="subtle">Open tasks prioritised by risk band.</p>
+</header>
+
+{% if tasks %}
+<table class="table">
+  <thead>
+    <tr><th>Priority</th><th>Status</th><th>Reason</th><th>Due</th><th>Created</th><th></th></tr>
+  </thead>
+  <tbody>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t.priority }}</td>
+      <td><span class="pill pill-{{ t.status.value }}">{{ t.status.value }}</span></td>
+      <td class="trunc" title="{{ t.reason or '' }}">{{ (t.reason or '')[:80] }}</td>
+      <td>{{ t.due_at.strftime('%Y-%m-%d') if t.due_at else '-' }}</td>
+      <td>{{ t.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if t.created_at else '' }}</td>
+      <td><a class="btn btn-sm" href="/documents/{{ t.document_version_id }}#review">Open</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">Queue is empty. 🎉</p>
+{% endif %}
+{% endblock %}

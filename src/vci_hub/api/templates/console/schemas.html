@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Schemas · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Doc-type schemas</h1>
+  <p class="subtle">Every doc type bundled with the platform. Phase 5 adds the in-console editor.</p>
+</header>
+
+{% for s in schemas %}
+<article class="version-card">
+  <header>
+    <strong>{{ s.title }}</strong>
+    <span class="pill">{{ s.doc_type }}</span>
+    <span class="subtle">{{ s.field_count }} fields · {{ s.rule_count }} rules</span>
+    <span class="subtle">sha256:{{ s.content_hash[:12] }}…</span>
+  </header>
+  <p class="subtle">{{ s.description }}</p>
+  <pre class="code"><code>{{ s.yaml }}</code></pre>
+</article>
+{% else %}
+<p class="empty">No schemas registered.</p>
+{% endfor %}
+{% endblock %}

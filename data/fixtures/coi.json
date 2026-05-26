@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "carrier": "Bedrock Indemnity Insurance Company",
+    "policy_number": "BR-CGL-2026-887421",
+    "policy_type": "commercial_general_liability",
+    "named_insured": "Acme Robotics, Inc.",
+    "effective_date": "2026-01-01",
+    "expiry_date": "2027-01-01",
+    "coverage_limits_usd": {
+      "each_occurrence": 2000000,
+      "aggregate": 4000000
+    },
+    "additional_insureds": ["Globex Industries, Inc."]
+  },
+  "hints": {
+    "carrier": "Bedrock Indemnity Insurance Company",
+    "policy_number": "BR-CGL-2026-887421",
+    "policy_type": "Commercial General Liability",
+    "named_insured": "Acme Robotics, Inc.",
+    "effective_date": "2026-01-01",
+    "expiry_date": "2027-01-01",
+    "coverage_limits_usd.each_occurrence": "$2,000,000",
+    "coverage_limits_usd.aggregate": "$4,000,000",
+    "additional_insureds": "Globex Industries, Inc."
+  },
+  "confidence": {
+    "carrier": 0.96,
+    "policy_number": 0.99,
+    "policy_type": 0.92,
+    "named_insured": 0.95,
+    "effective_date": 0.97,
+    "expiry_date": 0.97,
+    "coverage_limits_usd.each_occurrence": 0.94,
+    "coverage_limits_usd.aggregate": 0.94,
+    "additional_insureds": 0.9
+  }
+}

@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.original_filename }} · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>{{ doc.original_filename }}</h1>
+  <p>
+    <span class="pill pill-{{ doc.status.value }}">{{ doc.status.value }}</span>
+    {% if classification %}
+      · <strong>{{ classification.doc_type }}</strong> ({{ classification.confidence | percent }})
+    {% endif %}
+    {% if decision %}
+      · decision <span class="pill pill-{{ decision.action.value }}">{{ decision.action.value }}</span>
+      · confidence {{ decision.confidence | percent }}
+      · risk <span class="pill pill-{{ decision.risk_band }}">{{ decision.risk_band }}</span>
+    {% endif %}
+  </p>
+  <p class="subtle">
+    <code>{{ doc.mime_type }}</code> · {{ doc.byte_size }} B · {{ doc.page_count or '?' }} pages ·
+    sha256:<code>{{ doc.content_sha256[:16] }}…</code>
+  </p>
+</header>
+
+{% if doc.error_message %}
+<div class="alert alert-error"><strong>Error:</strong> {{ doc.error_message }}</div>
+{% endif %}
+
+{% if review %}
+<section>
+  <h2>Review actions</h2>
+  <div class="step-grid">
+    <form action="/review/{{ review.id }}/approve" method="post" class="inline-form">
+      <label class="form-row">
+        <span>Approval note (optional)</span>
+        <input type="text" name="note" />
+      </label>
+      <button class="btn btn-primary" type="submit">Approve</button>
+    </form>
+    <form action="/review/{{ review.id }}/reject" method="post" class="inline-form">
+      <label class="form-row">
+        <span>Rejection note (optional)</span>
+        <input type="text" name="note" />
+      </label>
+      <button class="btn" type="submit">Reject</button>
+    </form>
+  </div>
+</section>
+{% endif %}
+
+{% if classification %}
+<section>
+  <h2>Classification</h2>
+  <p>
+    <code>{{ classification.classifier }}</code> ·
+    <strong>{{ classification.doc_type }}</strong>
+    @ {{ classification.confidence | percent }}
+  </p>
+  {% if classification.alternatives %}
+  <details>
+    <summary>Alternatives</summary>
+    <pre class="code"><code>{{ classification.alternatives | tojson(indent=2) }}</code></pre>
+  </details>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if extraction %}
+<section>
+  <h2>Extracted fields</h2>
+  <p class="subtle">
+    Schema <code>{{ extraction.schema_name }} v{{ extraction.schema_version }}</code> ·
+    provider <code>{{ extraction.provider }}</code> ·
+    completeness {{ extraction.completeness | percent }} ·
+    avg field confidence {{ extraction.average_field_confidence | percent }}
+  </p>
+  <pre class="code"><code>{{ extraction.fields | tojson(indent=2) }}</code></pre>
+
+  {% if evidence_by_field %}
+  <h3>Evidence spans</h3>
+  <table class="table">
+    <thead>
+      <tr><th>Field</th><th>Page</th><th>BBox</th><th>Snippet</th><th>Conf</th></tr>
+    </thead>
+    <tbody>
+      {% for path, spans in evidence_by_field.items() %}
+        {% for s in spans %}
+        <tr>
+          <td><code>{{ path }}</code></td>
+          <td>{{ s.page or '-' }}</td>
+          <td><code>{{ s.bbox or '-' }}</code></td>
+          <td class="trunc" title="{{ s.text_snippet or '' }}">{{ (s.text_snippet or '')[:60] }}</td>
+          <td>{{ s.confidence | percent }}</td>
+        </tr>
+        {% endfor %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if validations %}
+<section>
+  <h2>Validation</h2>
+  <table class="table">
+    <thead>
+      <tr><th>Rule</th><th>Field</th><th>Severity</th><th>Status</th><th>Message</th></tr>
+    </thead>
+    <tbody>
+      {% for v in validations %}
+      <tr>
+        <td><code>{{ v.rule_id }}</code></td>
+        <td>{{ v.field_path or '-' }}</td>
+        <td><span class="pill pill-{{ v.severity.value }}">{{ v.severity.value }}</span></td>
+        <td>{% if v.passed %}<span class="pill pill-succeeded">passed</span>{% else %}<span class="pill pill-failed">failed</span>{% endif %}</td>
+        <td>{{ v.message or '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{% if risk %}
+<section>
+  <h2>Risk</h2>
+  <p>
+    Score <strong>{{ risk.score }}</strong> ·
+    band <span class="pill pill-{{ risk.band }}">{{ risk.band }}</span>
+  </p>
+  {% if risk.factors %}
+  <ul>
+    {% for f in risk.factors %}
+    <li><code>{{ f.code }}</code> ({{ f.severity }}, weight {{ f.weight }}) — {{ f.message }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if decision %}
+<section>
+  <h2>Decision</h2>
+  <p>
+    Action <span class="pill pill-{{ decision.action.value }}">{{ decision.action.value }}</span>
+    {% if decision.matched_policy_id %} · matched rule <code>{{ decision.matched_policy_id }}</code>{% endif %}
+  </p>
+  {% if decision.reason %}<blockquote>{{ decision.reason }}</blockquote>{% endif %}
+  <pre class="code"><code>{{ decision.metadata_json | tojson(indent=2) }}</code></pre>
+</section>
+{% endif %}
+
+{% if version and version.raw_text %}
+<section>
+  <h2>Document text (first 4 KB)</h2>
+  <pre class="code"><code>{{ version.raw_text[:4096] }}</code></pre>
+</section>
+{% endif %}
+{% endblock %}

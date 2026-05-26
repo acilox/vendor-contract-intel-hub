@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "parties": [
+      {"name": "Globex Industries, Inc.", "role": "customer"},
+      {"name": "Acme Robotics, Inc.", "role": "vendor"}
+    ],
+    "effective_date": "2026-04-01",
+    "term_months": 24,
+    "auto_renewal": true,
+    "payment_net_days": 45,
+    "liability_cap_usd": 500000,
+    "indemnification": "Vendor indemnifies Customer for third-party claims arising from gross negligence or wilful misconduct.",
+    "governing_law": "Delaware",
+    "termination_for_convenience_days": 90
+  },
+  "hints": {
+    "parties": "Globex Industries, Inc.",
+    "effective_date": "2026-04-01",
+    "term_months": "twenty-four",
+    "auto_renewal": "auto-renew",
+    "payment_net_days": "forty-five",
+    "liability_cap_usd": "$500,000",
+    "indemnification": "indemnify Customer",
+    "governing_law": "State of Delaware",
+    "termination_for_convenience_days": "ninety"
+  },
+  "confidence": {
+    "parties": 0.94,
+    "effective_date": 0.97,
+    "term_months": 0.85,
+    "auto_renewal": 0.92,
+    "payment_net_days": 0.87,
+    "liability_cap_usd": 0.93,
+    "indemnification": 0.78,
+    "governing_law": 0.95,
+    "termination_for_convenience_days": 0.85
+  }
+}

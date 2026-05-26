@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Dashboard</h1>
+  <p class="subtle">Tenant <code>{{ tenant.slug }}</code> — last 200 documents tracked.</p>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><span class="kpi-label">Documents</span><span class="kpi-value">{{ stats.documents }}</span></div>
+  <div class="kpi"><span class="kpi-label">Auto-approved</span><span class="kpi-value good">{{ stats.auto_approved }}</span></div>
+  <div class="kpi"><span class="kpi-label">Needs review</span><span class="kpi-value warn">{{ stats.needs_review }}</span></div>
+  <div class="kpi"><span class="kpi-label">Quarantined</span><span class="kpi-value bad">{{ stats.quarantined }}</span></div>
+  <div class="kpi"><span class="kpi-label">Avg confidence</span><span class="kpi-value">{{ stats.avg_confidence | percent }}</span></div>
+</section>
+
+<section>
+  <h2>Recent documents</h2>
+  {% if recent_docs %}
+  <table class="table">
+    <thead>
+      <tr><th>Filename</th><th>Status</th><th>Type</th><th>Size</th><th>Received</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for doc in recent_docs %}
+      <tr>
+        <td><code>{{ doc.original_filename }}</code></td>
+        <td><span class="pill pill-{{ doc.status.value }}">{{ doc.status.value }}</span></td>
+        <td>{{ doc.mime_type }}</td>
+        <td>{{ doc.byte_size }} B</td>
+        <td>{{ doc.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if doc.created_at else '' }}</td>
+        <td><a class="btn btn-sm" href="/documents/{{ doc.id }}">Open</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No documents yet. <a href="/upload">Upload one</a> or run <code>make demo</code>.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Audit · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Audit log</h1><p class="subtle">Last 200 system + user events.</p></header>
+
+{% if rows %}
+<table class="table">
+  <thead>
+    <tr><th>When</th><th>Actor</th><th>Action</th><th>Target</th><th>Summary</th></tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if r.created_at else '' }}</td>
+      <td>{{ r.actor_type }}{% if r.actor_id %}:<code>{{ r.actor_id[:12] }}</code>{% endif %}</td>
+      <td><code>{{ r.action }}</code></td>
+      <td>{% if r.target_type %}{{ r.target_type }}:{{ r.target_id[:12] if r.target_id else '-' }}{% endif %}</td>
+      <td class="trunc" title="{{ r.summary or '' }}">{{ (r.summary or '')[:120] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No audit entries yet.</p>
+{% endif %}
+{% endblock %}

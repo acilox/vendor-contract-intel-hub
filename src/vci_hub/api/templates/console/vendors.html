@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Vendors · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Vendors</h1></header>
+
+{% if vendors %}
+<table class="table">
+  <thead>
+    <tr><th>Legal name</th><th>TIN</th><th>Status</th><th>Risk</th><th>Country</th><th>Owner</th></tr>
+  </thead>
+  <tbody>
+    {% for v in vendors %}
+    <tr>
+      <td><strong>{{ v.legal_name }}</strong></td>
+      <td><code>{{ v.tin or '-' }}</code></td>
+      <td><span class="pill pill-{{ v.status.value }}">{{ v.status.value }}</span></td>
+      <td>{{ v.risk_score }} · <span class="pill pill-{{ v.risk_band or 'low' }}">{{ v.risk_band or 'low' }}</span></td>
+      <td>{{ v.country or '-' }}</td>
+      <td>{{ v.owner_email or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No vendor profiles yet. They are auto-created when documents arrive (Phase 4).</p>
+{% endif %}
+{% endblock %}

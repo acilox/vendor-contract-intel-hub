@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Upload · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Upload a document</h1>
+  <p class="subtle">
+    The platform will parse it, classify the doc type, extract structured fields, validate against
+    the schema, score risk, and route it through the active policy bundle — all in one transaction.
+  </p>
+</header>
+
+<div class="auth-card">
+  <form action="/v1/documents" method="post" enctype="multipart/form-data" class="form">
+    <label>
+      <span>File (PDF / DOCX / TXT)</span>
+      <input type="file" name="file" required />
+    </label>
+    <label>
+      <span>Declared doc type (optional — leave blank to let the classifier decide)</span>
+      <select name="declared_doc_type">
+        <option value="">— auto-classify —</option>
+        {% for dt in doc_types %}
+        <option value="{{ dt }}">{{ dt }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <input type="hidden" name="redirect" value="true" />
+    <button class="btn btn-primary" type="submit">Upload &amp; process</button>
+  </form>
+</div>
+{% endblock %}

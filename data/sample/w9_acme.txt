@@ -1,0 +1,37 @@
+Form W-9
+Request for Taxpayer Identification Number and Certification
+(Rev. October 2024)
+Department of the Treasury — Internal Revenue Service (IRS)
+
+1. Name (as shown on income tax return)
+   Acme Robotics, Inc.
+
+2. Business name / disregarded entity name
+   Acme Robotics
+
+3. Federal tax classification (check appropriate box):
+   [ ] Individual / sole proprietor
+   [X] C Corporation
+   [ ] S Corporation
+   [ ] Partnership
+   [ ] Trust / Estate
+   [ ] LLC
+
+4. Address (number, street, and apt or suite no.)
+   1200 Sycamore Lane
+   Suite 400
+
+5. City, state, and ZIP code
+   Brooklyn, NY 11201
+
+Part I — Taxpayer Identification Number (TIN)
+   Employer Identification Number (EIN): 12-3456789
+
+Part II — Certification
+   Under penalties of perjury, I certify that:
+   1. The number shown on this form is my correct taxpayer identification number.
+   2. I am not subject to backup withholding.
+   3. I am a U.S. citizen or other U.S. person.
+
+Signature of U.S. person:  /s/ Rosa Diaz, CFO
+Date: 2026-03-14

@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "legal_name": "Acme Robotics, Inc.",
+    "business_name": "Acme Robotics",
+    "entity_type": "c_corp",
+    "tin": "12-3456789",
+    "address": {
+      "street": "1200 Sycamore Lane",
+      "city": "Brooklyn",
+      "state": "NY",
+      "postal_code": "11201"
+    },
+    "signature_date": "2026-03-14"
+  },
+  "hints": {
+    "legal_name": "Acme Robotics, Inc.",
+    "business_name": "Acme Robotics",
+    "entity_type": "C Corporation",
+    "tin": "12-3456789",
+    "address.street": "1200 Sycamore Lane",
+    "address.city": "Brooklyn",
+    "address.state": "NY",
+    "address.postal_code": "11201",
+    "signature_date": "2026-03-14"
+  },
+  "confidence": {
+    "legal_name": 0.98,
+    "business_name": 0.95,
+    "entity_type": 0.93,
+    "tin": 0.99,
+    "address.street": 0.92,
+    "address.city": 0.95,
+    "address.state": 0.97,
+    "address.postal_code": 0.95,
+    "signature_date": 0.9
+  }
+}

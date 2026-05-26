@@ -1,0 +1,59 @@
+name: default
+description: >-
+  Bundled out-of-the-box policy. Auto-approves high-confidence W9s and clean
+  invoices; routes MSAs with low liability caps to legal; quarantines COIs
+  expiring within 30 days; sends everything else to review.
+rules:
+  - id: auto_approve_w9
+    description: Clean W-9 with high confidence and a valid TIN.
+    priority: 10
+    when:
+      doc_type: w9
+      validation_passed: true
+      confidence: { gte: 0.85 }
+    do:
+      action: auto_approve
+      reason: High-confidence W-9, validation passed.
+      notify: ["#vendor-ops"]
+
+  - id: hold_expiring_coi
+    description: COI expires within 30 days — block until refreshed.
+    priority: 15
+    when:
+      doc_type: coi
+    do:
+      action: needs_review
+      reason: COI must be reviewed manually before each onboarding (template default).
+      assign_to: procurement
+
+  - id: msa_low_liability_cap
+    description: MSA with a liability cap below the procurement floor.
+    priority: 20
+    when:
+      doc_type: msa
+      fields.liability_cap_usd: { lt: 1000000 }
+    do:
+      action: needs_review
+      reason: Liability cap below $1M floor — legal must approve.
+      assign_to: legal
+      notify: ["#legal-review"]
+
+  - id: auto_approve_invoice
+    description: Invoice with totals that match and high confidence.
+    priority: 30
+    when:
+      doc_type: invoice
+      validation_passed: true
+      confidence: { gte: 0.9 }
+    do:
+      action: auto_approve
+      reason: Totals balance and confidence above 0.9.
+
+  - id: quarantine_low_confidence
+    description: Anything below the review threshold goes to quarantine.
+    priority: 90
+    when:
+      confidence: { lt: 0.5 }
+    do:
+      action: quarantine
+      reason: Composite confidence below 0.5.

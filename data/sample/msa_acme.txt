@@ -1,0 +1,37 @@
+MASTER SERVICE AGREEMENT
+
+This Master Service Agreement ("Agreement") is entered into as of the Effective
+Date below by and between:
+
+(a) Globex Industries, Inc., a Delaware corporation ("Customer"); and
+(b) Acme Robotics, Inc., a New York corporation ("Vendor").
+
+1. EFFECTIVE DATE. The effective date of this Agreement is 2026-04-01.
+
+2. TERM. The initial term of this Agreement is twenty-four (24) months from the
+   Effective Date. Thereafter, this Agreement shall auto-renew for successive
+   twelve (12) month periods unless either party provides at least sixty (60)
+   days written notice of non-renewal prior to the end of the then-current term.
+
+3. PAYMENT TERMS. Customer shall pay each undisputed invoice within forty-five
+   (45) days of receipt (Net 45).
+
+4. LIMITATION OF LIABILITY. The aggregate liability of either party arising out
+   of or relating to this Agreement shall not exceed Five Hundred Thousand U.S.
+   Dollars ($500,000), except for breaches of confidentiality or indemnification
+   obligations.
+
+5. INDEMNIFICATION. Vendor shall indemnify Customer against third-party claims
+   arising from Vendor's gross negligence or wilful misconduct.
+
+6. TERMINATION FOR CONVENIENCE. Either party may terminate this Agreement for
+   convenience upon ninety (90) days prior written notice to the other party.
+
+7. GOVERNING LAW. This Agreement is governed by the laws of the State of
+   Delaware, without regard to its conflict-of-laws principles.
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+CUSTOMER: Globex Industries, Inc.        VENDOR: Acme Robotics, Inc.
+By: /s/ Hiroshi Tanaka                   By: /s/ Rosa Diaz
+Title: Chief Operating Officer           Title: Chief Financial Officer

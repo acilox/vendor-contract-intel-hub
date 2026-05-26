@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "vendor_name": "Acme Robotics, Inc.",
+    "invoice_number": "INV-2026-0042",
+    "invoice_date": "2026-05-01",
+    "due_date": "2026-06-15",
+    "currency": "USD",
+    "subtotal": 12050.00,
+    "tax": 1069.44,
+    "total": 13119.44,
+    "line_items": [
+      {"description": "Service Robot Model SR-7", "quantity": 2, "unit_price": 4500.00, "total": 9000.00},
+      {"description": "Maintenance hours, on-site", "quantity": 10, "unit_price": 185.00, "total": 1850.00},
+      {"description": "Annual support subscription", "quantity": 1, "unit_price": 1200.00, "total": 1200.00}
+    ]
+  },
+  "hints": {
+    "vendor_name": "Acme Robotics, Inc.",
+    "invoice_number": "INV-2026-0042",
+    "invoice_date": "2026-05-01",
+    "due_date": "2026-06-15",
+    "currency": "USD",
+    "subtotal": "$12,050.00",
+    "tax": "$1,069.44",
+    "total": "$13,119.44",
+    "line_items": "Service Robot Model SR-7"
+  },
+  "confidence": {
+    "vendor_name": 0.97,
+    "invoice_number": 0.99,
+    "invoice_date": 0.96,
+    "due_date": 0.95,
+    "currency": 0.98,
+    "subtotal": 0.99,
+    "tax": 0.98,
+    "total": 0.99,
+    "line_items": 0.93
+  }
+}

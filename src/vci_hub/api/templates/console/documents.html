@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Documents · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head"><h1>Documents</h1></header>
+
+{% if documents %}
+<table class="table">
+  <thead>
+    <tr><th>Filename</th><th>Status</th><th>Pages</th><th>Mime</th><th>SHA</th><th>Received</th></tr>
+  </thead>
+  <tbody>
+    {% for doc in documents %}
+    <tr>
+      <td><a href="/documents/{{ doc.id }}"><code>{{ doc.original_filename }}</code></a></td>
+      <td><span class="pill pill-{{ doc.status.value }}">{{ doc.status.value }}</span></td>
+      <td>{{ doc.page_count or '-' }}</td>
+      <td>{{ doc.mime_type }}</td>
+      <td><code>{{ doc.content_sha256[:10] }}…</code></td>
+      <td>{{ doc.created_at.strftime('%Y-%m-%d %H:%M:%SZ') if doc.created_at else '' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="empty">No documents yet. <a href="/upload">Upload one</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}VCI Hub{% endblock %}</title>
+  <link rel="stylesheet" href="/static/console.css" />
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+  {% if user is defined and user %}
+    <nav class="topnav">
+      <div class="brand">
+        <strong>VCI Hub</strong>
+        <span class="brand-sub">Vendor &amp; Contract Intelligence</span>
+      </div>
+      <ul class="navlinks" id="navLinks">
+        <li><a href="/">Dashboard</a></li>
+        <li><a href="/documents">Documents</a></li>
+        <li><a href="/vendors">Vendors</a></li>
+        <li><a href="/review">Review</a></li>
+        <li><a href="/quarantine">Quarantine</a></li>
+        <li><a href="/policies">Policies</a></li>
+        <li><a href="/schemas">Schemas</a></li>
+        <li><a href="/connectors">Connectors</a></li>
+        <li><a href="/audit">Audit</a></li>
+        <li><a href="/upload" class="nav-cta">+ Upload</a></li>
+      </ul>
+      <div class="user">
+        <span class="user-email">{{ user.email }}</span>
+        <span class="badge">{{ tenant.slug }}</span>
+        <form action="/logout" method="post" class="inline-form">
+          <button class="btn-link" type="submit">Sign out</button>
+        </form>
+      </div>
+    </nav>
+  {% endif %}
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <span>VCI Hub · MIT · acilox</span>
+  </footer>
+</body>
+</html>

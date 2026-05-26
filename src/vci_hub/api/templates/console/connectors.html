@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Connectors · VCI Hub{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1>Connectors</h1>
+  <p class="subtle">
+    Connector mode: <span class="pill pill-{{ 'succeeded' if connector_mode == 'live' else 'queued' }}">{{ connector_mode }}</span>
+    · active LLM provider: <code>{{ llm_provider }}</code>
+  </p>
+</header>
+
+<table class="table">
+  <thead>
+    <tr><th>Provider</th><th>Configured</th></tr>
+  </thead>
+  <tbody>
+    {% for p in providers %}
+    <tr>
+      <td><code>{{ p.name }}</code></td>
+      <td>{% if p.configured %}<span class="pill pill-succeeded">live</span>{% else %}<span class="pill pill-queued">placeholder</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
