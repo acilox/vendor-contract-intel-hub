@@ -7,7 +7,8 @@ import uuid
 
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy import Float, ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from vci_hub.db.base import Base
@@ -64,7 +65,7 @@ class Document(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     tenant: Mapped[Tenant] = relationship(Tenant)
     vendor: Mapped[VendorProfile | None] = relationship(VendorProfile)
-    versions: Mapped[list["DocumentVersion"]] = relationship(
+    versions: Mapped[list[DocumentVersion]] = relationship(
         back_populates="document",
         cascade="all, delete-orphan",
         order_by="DocumentVersion.version_number.desc()",
@@ -101,7 +102,7 @@ class DocumentVersion(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     is_current: Mapped[bool] = mapped_column(default=True, nullable=False)
 
     document: Mapped[Document] = relationship(back_populates="versions")
-    classifications: Mapped[list["DocumentClassification"]] = relationship(
+    classifications: Mapped[list[DocumentClassification]] = relationship(
         back_populates="document_version",
         cascade="all, delete-orphan",
     )

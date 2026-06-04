@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.responses import RedirectResponse
-from sqlalchemy import select
 
 from vci_hub.api.dependencies import DBSession, get_current_user
 from vci_hub.config import get_logger

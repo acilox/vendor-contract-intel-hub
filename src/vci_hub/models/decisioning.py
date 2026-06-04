@@ -8,7 +8,8 @@ import uuid
 
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy import Float, ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from vci_hub.db.base import Base
@@ -147,7 +148,7 @@ class ReviewTask(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     due_at: Mapped[_dt.datetime | None] = mapped_column()
     reason: Mapped[str | None] = mapped_column(Text)
 
-    actions: Mapped[list["ReviewAction"]] = relationship(
+    actions: Mapped[list[ReviewAction]] = relationship(
         back_populates="task",
         cascade="all, delete-orphan",
         order_by="ReviewAction.created_at",

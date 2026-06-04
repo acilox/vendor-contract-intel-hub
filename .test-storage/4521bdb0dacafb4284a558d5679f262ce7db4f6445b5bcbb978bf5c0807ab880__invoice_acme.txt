@@ -1,0 +1,24 @@
+INVOICE
+
+Acme Robotics, Inc.
+1200 Sycamore Lane, Suite 400
+Brooklyn, NY 11201
+
+Bill To:                                  Invoice Number: INV-2026-0042
+Globex Industries Procurement             Invoice Date:   2026-05-01
+77 Riverside Plaza                        Due Date:       2026-06-15
+Chicago, IL 60606                         Currency:       USD
+
+Line items:
+
+  Qty   Description                         Unit Price   Line Total
+  --------------------------------------------------------------------
+   2    Service Robot Model SR-7              $4,500.00   $9,000.00
+  10    Maintenance hours, on-site              $185.00   $1,850.00
+   1    Annual support subscription          $1,200.00   $1,200.00
+
+Subtotal:                                                $12,050.00
+Tax (8.875% NY):                                          $1,069.44
+Total Due:                                               $13,119.44
+
+Payment Terms: Net 45 per Master Service Agreement dated 2026-04-01.

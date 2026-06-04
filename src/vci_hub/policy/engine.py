@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from vci_hub.policy.dsl import PolicyBundle, PolicyDecision, PolicyRule
+from vci_hub.policy.dsl import PolicyBundle, PolicyDecision
 from vci_hub.validation import get_path
 
 

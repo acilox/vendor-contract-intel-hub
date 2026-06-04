@@ -6,7 +6,8 @@ import json
 import uuid
 
 from sqlalchemy import ForeignKey, Integer, String, Text, UniqueConstraint
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from vci_hub.db.base import Base
@@ -32,7 +33,7 @@ class PolicyDefinition(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     is_enabled: Mapped[bool] = mapped_column(default=True, nullable=False)
 
     tenant: Mapped[Tenant] = relationship(Tenant)
-    versions: Mapped[list["PolicyVersion"]] = relationship(
+    versions: Mapped[list[PolicyVersion]] = relationship(
         back_populates="definition",
         cascade="all, delete-orphan",
         order_by="PolicyVersion.version_number.desc()",
@@ -76,7 +77,7 @@ class DoctypeSchema(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     description: Mapped[str | None] = mapped_column(Text)
     is_enabled: Mapped[bool] = mapped_column(default=True, nullable=False)
 
-    versions: Mapped[list["DoctypeSchemaVersion"]] = relationship(
+    versions: Mapped[list[DoctypeSchemaVersion]] = relationship(
         back_populates="definition",
         cascade="all, delete-orphan",
         order_by="DoctypeSchemaVersion.version_number.desc()",

@@ -163,7 +163,7 @@ class MockExtractor(Extractor):
             model_name="mock-fixture-v1",
             prompt_version=None,
             fields=fields,
-            field_confidence={p: c for p, c in zip([f.path for f in evidence], confidences)},
+            field_confidence=dict(zip([f.path for f in evidence], confidences, strict=False)),
             evidence=evidence,
             completeness=completeness,
             average_field_confidence=avg_conf,

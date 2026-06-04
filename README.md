@@ -1,5 +1,7 @@
 # vendor-contract-intel-hub
 
+[![CI](https://github.com/acilox/vendor-contract-intel-hub/actions/workflows/ci.yml/badge.svg)](https://github.com/acilox/vendor-contract-intel-hub/actions/workflows/ci.yml)
+
 A self-hosted Python platform that turns vendor and contract documents into
 **structured, evidenced, risk-scored decisions** — with a policy engine, a
 human-in-the-loop review queue, an immutable audit trail, and an operator

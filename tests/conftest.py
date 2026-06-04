@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from typing import Iterator
+from collections.abc import Iterator
 
 import pytest
 
@@ -27,8 +27,8 @@ def pg_engine():
         pytest.skip("Set VCI_TEST_POSTGRES_URL to enable integration tests.")
     from sqlalchemy import create_engine
 
-    from vci_hub.db.base import Base
     import vci_hub.models  # noqa: F401
+    from vci_hub.db.base import Base
 
     engine = create_engine(url, future=True)
     Base.metadata.drop_all(engine)

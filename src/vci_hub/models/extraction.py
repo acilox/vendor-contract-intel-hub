@@ -7,7 +7,8 @@ import uuid
 
 from sqlalchemy import Enum as SAEnum
 from sqlalchemy import Float, ForeignKey, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSONB, UUID as PGUUID
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import UUID as PGUUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from vci_hub.db.base import Base
@@ -53,7 +54,7 @@ class Extraction(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     latency_ms: Mapped[int | None] = mapped_column(Integer)
     error_message: Mapped[str | None] = mapped_column(Text)
 
-    evidence_spans: Mapped[list["EvidenceSpan"]] = relationship(
+    evidence_spans: Mapped[list[EvidenceSpan]] = relationship(
         back_populates="extraction",
         cascade="all, delete-orphan",
     )

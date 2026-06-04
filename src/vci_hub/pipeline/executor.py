@@ -41,7 +41,7 @@ from vci_hub.models import (
     ValidationSeverity,
 )
 from vci_hub.parsing import ParsedDocument, parse_bytes
-from vci_hub.policy import PolicyBundle, PolicyEngine, parse_policy_bundle
+from vci_hub.policy import PolicyEngine, parse_policy_bundle
 from vci_hub.risk import compute_composite_confidence, score_document
 from vci_hub.schemas import resolve_schema
 from vci_hub.schemas.registry import SchemaNotFoundError
@@ -437,7 +437,7 @@ def _create_review_task(
         status=ReviewTaskStatus.OPEN,
         priority=_priority_for_risk(decision.risk_band),
         reason=reason,
-        due_at=_dt.datetime.now(_dt.timezone.utc) + _dt.timedelta(days=3),
+        due_at=_dt.datetime.now(_dt.UTC) + _dt.timedelta(days=3),
     )
     if assign_to:
         task.reason = f"Assign to: {assign_to}. {reason or ''}".strip()

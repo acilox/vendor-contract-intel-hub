@@ -6,7 +6,6 @@ import pytest
 
 from vci_hub.policy import PolicyEngine, parse_policy_bundle
 
-
 _YAML = """
 name: test
 rules:

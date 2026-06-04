@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import datetime as _dt
 import uuid
 
 from fastapi import APIRouter, Form, HTTPException, Request, status
@@ -15,7 +14,6 @@ from vci_hub.config import get_settings
 from vci_hub.models import (
     AuditLog,
     Decision,
-    DecisionAction,
     Document,
     DocumentClassification,
     DocumentStatus,

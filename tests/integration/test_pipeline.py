@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
 
 import pytest
@@ -10,9 +9,7 @@ from sqlalchemy.orm import Session
 
 from vci_hub.config import get_settings
 from vci_hub.models import (
-    Decision,
     DecisionAction,
-    Document,
     DocumentStatus,
     Tenant,
 )
@@ -48,11 +45,13 @@ def test_full_pipeline_w9_auto_approves(pg_engine, _ensure_fixture_env) -> None:
         )
         session.commit()
 
-    assert outcome.document.status in {DocumentStatus.AUTO_APPROVED, DocumentStatus.NEEDS_REVIEW}
-    assert outcome.classification is not None
-    assert outcome.classification.doc_type == "w9"
-    assert outcome.decision is not None
-    assert outcome.decision.action in {DecisionAction.AUTO_APPROVE, DecisionAction.NEEDS_REVIEW}
+        # Read attributes while the session is still open: commit expires them
+        # and the objects detach once the `with` block exits.
+        assert outcome.document.status in {DocumentStatus.AUTO_APPROVED, DocumentStatus.NEEDS_REVIEW}
+        assert outcome.classification is not None
+        assert outcome.classification.doc_type == "w9"
+        assert outcome.decision is not None
+        assert outcome.decision.action in {DecisionAction.AUTO_APPROVE, DecisionAction.NEEDS_REVIEW}
 
 
 def test_full_pipeline_invoice_runs(pg_engine, _ensure_fixture_env) -> None:
@@ -71,10 +70,10 @@ def test_full_pipeline_invoice_runs(pg_engine, _ensure_fixture_env) -> None:
         )
         session.commit()
 
-    assert outcome.classification is not None
-    assert outcome.classification.doc_type == "invoice"
-    assert outcome.extraction is not None
-    assert outcome.extraction.fields["invoice_number"] == "INV-2026-0042"
+        assert outcome.classification is not None
+        assert outcome.classification.doc_type == "invoice"
+        assert outcome.extraction is not None
+        assert outcome.extraction.fields["invoice_number"] == "INV-2026-0042"
 
 
 def test_duplicate_upload_returns_existing(pg_engine, _ensure_fixture_env) -> None:
@@ -95,5 +94,5 @@ def test_duplicate_upload_returns_existing(pg_engine, _ensure_fixture_env) -> No
         )
         session.commit()
 
-    assert second.duplicate is True
-    assert first.document.id == second.document.id
+        assert second.duplicate is True
+        assert first.document.id == second.document.id
